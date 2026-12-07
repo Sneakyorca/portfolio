@@ -31,12 +31,12 @@ const Work = () => {
         </p>
       </div>
 
-      <div className="projects grid grid-cols-1 gap-6 items-stretch md:grid-cols-2 xl:grid-cols-3">
+      <div className="projects flex flex-col gap-24 md:gap-32">
         <ProjectCard />
       </div>
 
       {/* Shorter list for client work that doesn't need a full case study */}
-      <div className="mt-20">
+      <div className="mt-28 md:mt-36">
         <p className="muted-text mb-4 fade-in">More client work</p>
         <ul className="border-t border-border">
           {moreWork.map((item, i) => (

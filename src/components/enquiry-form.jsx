@@ -195,7 +195,7 @@ const EnquiryForm = () => {
           <input
             type="text"
             autoComplete="organization"
-            placeholder="Ada's Hair Studio"
+            placeholder="Ada Studio"
             {...fieldProps("business")}
           />
         </Field>

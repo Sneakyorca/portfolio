@@ -40,7 +40,7 @@ html {
   --body: 40 8% 70%;
 }
 
-@theme {
+@theme inline {
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
   --color-primary: hsl(var(--primary));
@@ -486,6 +486,81 @@ p {
 }
 @media (prefers-reduced-motion: reduce) {
   .faq-item::details-content {
+    transition: none;
+  }
+}
+
+/* ---------- Process line: joins the steps, fills as you scroll ----------
+   --progress (0-1) and .is-reached come from useScrollProgress.
+   Vertical on phones/tablets, horizontal from lg. */
+.process-track {
+  position: relative;
+  --progress: 0;
+}
+.process-track::before,
+.process-track::after {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 22px;
+  bottom: 22px;
+  width: 2px;
+  border-radius: 2px;
+}
+.process-track::before {
+  background: hsl(var(--border));
+}
+.process-track::after {
+  background: hsl(var(--primary));
+  transform-origin: top;
+  transform: scaleY(var(--progress));
+}
+@media (min-width: 1024px) {
+  .process-track::before,
+  .process-track::after {
+    left: 22px;
+    /* end at the centre of the last step's circle (4 columns, 2rem gap) */
+    right: calc(25% - 1.5rem - 22px);
+    top: 21px;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+  }
+  .process-track::after {
+    transform-origin: left;
+    transform: scaleX(var(--progress));
+  }
+}
+.process-dot {
+  background: hsl(var(--background));
+  border: 2px solid hsl(var(--border));
+  color: hsl(var(--muted-foreground));
+  transition:
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    color 0.4s ease;
+}
+.process-step.is-reached .process-dot {
+  background: hsl(var(--primary));
+  border-color: hsl(var(--primary));
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .process-dot {
+    transition: none;
+  }
+}
+
+/* About milestones: top rule turns coral as each is reached on scroll */
+.milestone {
+  border-color: hsl(var(--border));
+  transition: border-color 0.5s ease;
+}
+.milestone.is-reached {
+  border-color: hsl(var(--primary));
+}
+@media (prefers-reduced-motion: reduce) {
+  .milestone {
     transition: none;
   }
 }

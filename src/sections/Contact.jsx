@@ -49,80 +49,83 @@ const CopyEmail = () => {
 const Contact = () => {
   return (
     <section id="contact" className="section">
-      <p className="title fade-in">Contact</p>
-      <h2 className="fade-in-up t-display mb-12" data-reveal-delay="0.06s">
-        Let&apos;s build
-        <br />
-        your site<span className="text-primary">.</span>
-      </h2>
+      {/* A dark island: the dark theme tokens apply inside it in both modes */}
+      <div className="dark rounded-[2rem] border border-border bg-background text-body px-6 py-12 sm:px-10 md:p-14 lg:p-16 shadow-[0_40px_80px_-40px_rgb(0_0_0/0.5)]">
+        <p className="title fade-in">Contact</p>
+        <h2 className="fade-in-up t-display mb-12" data-reveal-delay="0.06s">
+          Let&apos;s build
+          <br />
+          your site<span className="text-primary">.</span>
+        </h2>
 
-      <div className="grid gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
-        <div className="reveal" data-reveal-delay="0.12s">
-          <p className="t-lead max-w-md mb-10">
-            Tell me about your business and what you need. The quickest way to
-            reach me is WhatsApp.
-          </p>
+        <div className="grid gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+          <div className="reveal" data-reveal-delay="0.12s">
+            <p className="t-lead max-w-md mb-10">
+              Tell me about your business and what you need. The quickest way to
+              reach me is WhatsApp.
+            </p>
 
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-center gap-4 rounded-xl border bg-card p-5 mb-8 hover:border-[#25D366]/60 transition-colors"
-          >
-            <span className="grid place-items-center size-12 shrink-0 rounded-full bg-[#25D366] text-white">
-              <WhatsAppIcon className="size-6" />
-            </span>
-            <span className="flex flex-col">
-              <span className="t-h4">Chat on WhatsApp</span>
-              <span className="t-small text-muted-foreground">
-                {WHATSAPP_DISPLAY}
-              </span>
-            </span>
-          </a>
-
-          <p className="muted-text mb-3">Or email</p>
-          <div className="flex items-center gap-4 flex-wrap mb-10">
             <a
-              href={`mailto:${EMAIL}`}
-              className="font-display font-bold text-foreground text-[clamp(1.125rem,0.95rem+0.8vw,1.5rem)] leading-tight tracking-tight break-normal underline decoration-primary/40 decoration-2 underline-offset-[0.2em] hover:decoration-primary transition-colors"
-            >
-              {EMAIL.split("@")[0]}
-              <wbr />@{EMAIL.split("@")[1]}
-            </a>
-            <CopyEmail />
-          </div>
-
-          <ul className="flex flex-col border-t border-border mb-8">
-            {socials.map((info) => (
-              <li key={info.id}>
-                <Socials info={info} />
-              </li>
-            ))}
-          </ul>
-
-          <p className="t-small">
-            Based in{" "}
-            <span className="font-semibold text-foreground">
-              Lagos, Nigeria
-            </span>
-            , working remotely with clients anywhere in the world.
-          </p>
-          <p className="t-small mt-2">
-            Also open to full-time frontend roles.{" "}
-            <a
-              href="https://linkedin.com/in/abdulmaleek-odetunde-95b00a366"
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-foreground underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
+              className="group flex items-center gap-4 rounded-xl border bg-card p-5 mb-8 hover:border-[#25D366]/60 transition-colors"
             >
-              Find me on LinkedIn
+              <span className="grid place-items-center size-12 shrink-0 rounded-full bg-[#25D366] text-white">
+                <WhatsAppIcon className="size-6" />
+              </span>
+              <span className="flex flex-col">
+                <span className="t-h4">Chat on WhatsApp</span>
+                <span className="t-small text-muted-foreground">
+                  {WHATSAPP_DISPLAY}
+                </span>
+              </span>
             </a>
-            .
-          </p>
-        </div>
 
-        <div className="slide-in-right" data-reveal-delay="0.18s">
-          <EnquiryForm />
+            <p className="muted-text mb-3">Or email</p>
+            <div className="flex items-center gap-4 flex-wrap mb-10">
+              <a
+                href={`mailto:${EMAIL}`}
+                className="font-display font-bold text-foreground text-[clamp(1.125rem,0.95rem+0.8vw,1.5rem)] leading-tight tracking-tight break-normal underline decoration-primary/40 decoration-2 underline-offset-[0.2em] hover:decoration-primary transition-colors"
+              >
+                {EMAIL.split("@")[0]}
+                <wbr />@{EMAIL.split("@")[1]}
+              </a>
+              <CopyEmail />
+            </div>
+
+            <ul className="flex flex-col border-t border-border mb-8">
+              {socials.map((info) => (
+                <li key={info.id}>
+                  <Socials info={info} />
+                </li>
+              ))}
+            </ul>
+
+            <p className="t-small">
+              Based in{" "}
+              <span className="font-semibold text-foreground">
+                Lagos, Nigeria
+              </span>
+              , working remotely with clients anywhere in the world.
+            </p>
+            <p className="t-small mt-2">
+              Also open to full-time frontend roles.{" "}
+              <a
+                href="https://linkedin.com/in/abdulmaleek-odetunde-95b00a366"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-foreground underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
+              >
+                Find me on LinkedIn
+              </a>
+              .
+            </p>
+          </div>
+
+          <div className="slide-in-right" data-reveal-delay="0.18s">
+            <EnquiryForm />
+          </div>
         </div>
       </div>
     </section>

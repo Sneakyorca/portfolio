@@ -1,6 +1,8 @@
 import { carePlan, process, WHATSAPP_URL } from "../data/content";
+import { useScrollProgress } from "../hooks/useScrollProgress";
 
 const Process = () => {
+  const trackRef = useScrollProgress({ start: 0.85, end: 0.5 });
   return (
     <section id="process" className="section">
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14">
@@ -19,26 +21,27 @@ const Process = () => {
         </p>
       </div>
 
-      <ol className="grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+      {/* One line joins the steps and fills in as you scroll (useScrollProgress) */}
+      <ol
+        ref={trackRef}
+        className="process-track grid gap-12 lg:grid-cols-4 lg:gap-8"
+      >
         {process.map((step, i) => (
           <li
             key={step.title}
-            className="reveal relative"
-            data-reveal-delay={`${0.08 * i}s`}
+            data-at={((i / (process.length - 1)) * 0.97 + 0.01).toFixed(2)}
+            className="process-step relative pl-16 lg:pl-0"
           >
-            <div className="flex items-center gap-4 mb-5">
-              <span className="grid place-items-center size-11 shrink-0 rounded-full border-2 border-primary font-mono text-sm font-medium text-primary">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              {i < process.length - 1 && (
-                <span
-                  aria-hidden="true"
-                  className="hidden lg:block h-px flex-1 bg-border"
-                />
-              )}
-            </div>
-            <h3 className="t-h4 mb-2">{step.title}</h3>
-            <p className="t-small">{step.body}</p>
+            <span className="process-dot absolute left-0 top-0 z-10 lg:relative lg:mb-6 grid place-items-center size-11 rounded-full font-mono text-sm font-medium">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <h3 className="t-h4 mb-1">{step.title}</h3>
+            {step.note && (
+              <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-primary mb-2">
+                {step.note}
+              </p>
+            )}
+            <p className="t-small max-w-xs">{step.body}</p>
           </li>
         ))}
       </ol>

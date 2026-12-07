@@ -44,49 +44,74 @@ const AiLab = () => {
               href={p.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex h-full flex-col rounded-xl border bg-card/40 p-6 transition-colors hover:bg-card"
+              className="group flex h-full flex-col rounded-2xl border bg-card overflow-hidden transition-transform duration-500 hover:-translate-y-1"
             >
-              <div className="flex items-start justify-between gap-4 mb-3">
-                <h3 className="t-h4 transition-colors group-hover:text-primary">
-                  {p.title}
-                </h3>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  className="mt-1 size-3.5 shrink-0 rotate-225 text-muted-foreground transition-all duration-300 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                >
-                  <path fillRule="evenodd" d={ARROW} clipRule="evenodd" />
-                </svg>
-              </div>
-              <p className="t-small mb-5">{p.summary}</p>
-              <div className="mt-auto space-y-3">
-                {p.builtWith?.length > 0 && (
-                  <p className="t-meta text-primary">
-                    Built with {p.builtWith.join(", ")}
-                  </p>
-                )}
-                {p.lighthouse && (
-                  <p className="t-small text-muted-foreground">
-                    Lighthouse mobile:{" "}
-                    <span className="font-semibold text-foreground">
-                      {p.lighthouse.performance}
-                    </span>{" "}
-                    performance,{" "}
-                    <span className="font-semibold text-foreground">
-                      {p.lighthouse.lcp}
-                    </span>{" "}
-                    LCP
-                  </p>
-                )}
-                <ul className="flex flex-wrap gap-1.5" aria-label="Tech stack">
-                  {(p.stack || []).map((s) => (
-                    <li key={s} className="badge">
-                      {s}
-                    </li>
-                  ))}
-                </ul>
+              {p.image && (
+                <div className="p-2.5 pb-0">
+                  <div className="rounded-t-lg overflow-hidden border border-b-0 border-border/70">
+                    <div className="flex items-center gap-1.5 px-3 h-6 border-b border-border/70 bg-background/60">
+                      <span className="size-1.5 rounded-full bg-foreground/15" />
+                      <span className="size-1.5 rounded-full bg-foreground/15" />
+                      <span className="size-1.5 rounded-full bg-foreground/15" />
+                    </div>
+                    <img
+                      src={p.image}
+                      alt={`Screenshot of ${p.title}`}
+                      width={1200}
+                      height={750}
+                      loading="lazy"
+                      decoding="async"
+                      className="block w-full aspect-[16/9] object-cover object-top transition-[object-position] duration-[2.4s] ease-in-out group-hover:object-[50%_30%]"
+                    />
+                  </div>
+                </div>
+              )}
+              <div className="flex flex-1 flex-col p-6">
+                <div className="flex items-start justify-between gap-4 mb-3">
+                  <h3 className="t-h4 transition-colors group-hover:text-primary">
+                    {p.title}
+                  </h3>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    className="mt-1 size-3.5 shrink-0 rotate-225 text-muted-foreground transition-all duration-300 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  >
+                    <path fillRule="evenodd" d={ARROW} clipRule="evenodd" />
+                  </svg>
+                </div>
+                <p className="t-small mb-5">{p.summary}</p>
+                <div className="mt-auto space-y-3">
+                  {p.builtWith?.length > 0 && (
+                    <p className="t-meta text-primary">
+                      Built with {p.builtWith.join(", ")}
+                    </p>
+                  )}
+                  {p.lighthouse && (
+                    <p className="t-small text-muted-foreground">
+                      Lighthouse mobile:{" "}
+                      <span className="font-semibold text-foreground">
+                        {p.lighthouse.performance}
+                      </span>{" "}
+                      performance,{" "}
+                      <span className="font-semibold text-foreground">
+                        {p.lighthouse.lcp}
+                      </span>{" "}
+                      LCP
+                    </p>
+                  )}
+                  <ul
+                    className="flex flex-wrap gap-1.5"
+                    aria-label="Tech stack"
+                  >
+                    {(p.stack || []).map((s) => (
+                      <li key={s} className="badge">
+                        {s}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </a>
           </li>

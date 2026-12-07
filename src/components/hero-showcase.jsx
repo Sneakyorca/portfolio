@@ -23,7 +23,16 @@ const hostOf = (url) => {
  * Each card links to the live project.
  */
 const HeroShowcase = () => {
-  const shown = projects.slice(0, POSES.length);
+  // Lead with a non-salon project so the stack shows the range of work,
+  // whatever word the headline is on. Front card first.
+  const FRONT_FIRST = ["Planet 9", "BIM-GOLD", "ResumeIQ", "TradeWithNifemi"];
+  const ordered = [
+    ...FRONT_FIRST.map((t) => projects.find((p) => p.title === t)).filter(
+      Boolean,
+    ),
+    ...projects.filter((p) => !FRONT_FIRST.includes(p.title)),
+  ];
+  const shown = ordered.slice(0, POSES.length);
   return (
     <div className="showcase relative w-full max-w-[34rem] mx-auto aspect-[5/4]">
       {shown.map((project, i) => {

@@ -48,6 +48,26 @@ const usedIn = (match) =>
     ? allWork.length
     : allWork.filter((p) => p.stack.some((s) => match.includes(s))).length;
 
+// Category shown on tiles that have no usage count.
+const GROUP_LABEL = {
+  Languages: "Language",
+  Frameworks: "Styling",
+  "Data & tooling": "Tooling",
+  "AI tools": "AI tool",
+};
+
+const tiles = groups
+  .flatMap((g) =>
+    g.tools.map((t) => ({
+      name: t.name,
+      count: usedIn(t.match),
+      group: GROUP_LABEL[g.name],
+    })),
+  )
+  // Shipped tools first, most used first; the rest keep their order.
+  .map((t, i) => ({ ...t, i }))
+  .sort((a, b) => b.count - a.count || a.i - b.i);
+
 const Skills = () => {
   return (
     <section id="skills" className="section">
@@ -66,37 +86,42 @@ const Skills = () => {
         </p>
       </div>
 
-      <div className="grid gap-12 md:gap-10 md:grid-cols-2 xl:grid-cols-4">
-        {groups.map((group, gi) => (
-          <div
-            key={group.name}
-            className="reveal border-t-2 border-foreground pt-5"
-            data-reveal-delay={`${0.08 * gi}s`}
+      {/* One grid: shipped tools first (most used first), then the rest */}
+      <ul className="reveal grid gap-3 grid-cols-2 lg:grid-cols-4">
+        {tiles.map((tool) => (
+          <li
+            key={tool.name}
+            className="flex flex-col justify-between gap-4 rounded-xl border bg-card px-5 py-4 min-h-[6.5rem]"
           >
-            <h3 className="t-eyebrow text-primary mb-6">{group.name}</h3>
-            <ul className="divide-y divide-border">
-              {group.tools.map((tool) => {
-                const count = usedIn(tool.match);
-                return (
-                  <li
-                    key={tool.name}
-                    className="flex items-baseline justify-between gap-4 py-3 first:pt-0 last:pb-0"
-                  >
-                    <span className="font-display font-semibold text-foreground text-[1.0625rem]">
-                      {tool.name}
-                    </span>
-                    {count > 0 && (
-                      <span className="t-meta text-muted-foreground whitespace-nowrap">
-                        {count}/{allWork.length} projects
-                      </span>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+            <span className="font-display font-semibold text-foreground text-[1.0625rem] leading-tight">
+              {tool.name}
+            </span>
+            {tool.count > 0 ? (
+              <span className="flex items-center gap-1.5">
+                <span className="sr-only">
+                  Used in {tool.count} of {allWork.length} sites
+                </span>
+                {Array.from({ length: allWork.length }, (_, i) => (
+                  <span
+                    key={i}
+                    aria-hidden="true"
+                    className={`size-2 rounded-full ${
+                      i < tool.count ? "bg-primary" : "bg-border"
+                    }`}
+                  />
+                ))}
+              </span>
+            ) : (
+              <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">
+                {tool.group}
+              </span>
+            )}
+          </li>
         ))}
-      </div>
+      </ul>
+      <p className="mt-6 t-small text-muted-foreground">
+        Dots show how many of my {allWork.length} shipped sites used each tool.
+      </p>
     </section>
   );
 };

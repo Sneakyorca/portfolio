@@ -3,9 +3,10 @@ import WhatsAppIcon from "./whatsapp-icon";
 import { WHATSAPP_URL } from "../data/content";
 
 /**
- * Floating WhatsApp button. Appears once the visitor scrolls past the hero
- * and hides while the Contact section (which has its own WhatsApp link) is
- * on screen, so it never covers the form.
+ * After the hero, keeps the next step one tap away:
+ * - phones: a slim action bar fixed to the bottom (WhatsApp + Start a project)
+ * - larger screens: a floating WhatsApp button
+ * Both hide while the Contact section is on screen, so they never cover the form.
  */
 const WhatsAppFloat = () => {
   const [pastHero, setPastHero] = useState(false);
@@ -33,26 +34,57 @@ const WhatsAppFloat = () => {
   }, []);
 
   const shown = pastHero && !contactVisible;
+  const hiddenProps = { tabIndex: shown ? 0 : -1, "aria-hidden": !shown };
 
   return (
-    <a
-      href={WHATSAPP_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chat on WhatsApp"
-      tabIndex={shown ? 0 : -1}
-      aria-hidden={!shown}
-      className={`group fixed z-40 right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] md:right-8 md:bottom-8 flex items-center gap-2 rounded-full bg-[#25D366] text-white p-3.5 md:pr-5 shadow-[0_10px_30px_-8px_rgb(0_0_0/0.45)] transition-all duration-500 ease-out hover:scale-105 ${
-        shown
-          ? "opacity-100 translate-y-0"
-          : "opacity-0 translate-y-6 pointer-events-none"
-      }`}
-    >
-      <WhatsAppIcon className="size-6" />
-      <span className="hidden md:inline font-display font-semibold text-sm">
-        Chat on WhatsApp
-      </span>
-    </a>
+    <>
+      {/* Phones: bottom action bar */}
+      <div
+        className={`md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 backdrop-blur-md px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-500 ease-out ${
+          shown ? "translate-y-0" : "translate-y-full"
+        }`}
+        aria-hidden={!shown}
+      >
+        <div className="grid grid-cols-2 gap-3">
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            {...hiddenProps}
+            className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] py-3 font-display font-semibold text-white"
+          >
+            <WhatsAppIcon className="size-5" />
+            WhatsApp
+          </a>
+          <a
+            href="#contact"
+            {...hiddenProps}
+            className="flex items-center justify-center rounded-full bg-primary py-3 font-display font-semibold text-primary-foreground dark:text-background"
+          >
+            Start a project
+          </a>
+        </div>
+      </div>
+
+      {/* Larger screens: floating WhatsApp button */}
+      <a
+        href={WHATSAPP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp"
+        {...hiddenProps}
+        className={`hidden md:flex group fixed z-40 right-8 bottom-8 items-center gap-2 rounded-full bg-[#25D366] text-white p-3.5 pr-5 shadow-[0_10px_30px_-8px_rgb(0_0_0/0.45)] transition-all duration-500 ease-out hover:scale-105 ${
+          shown
+            ? "opacity-100 translate-y-0"
+            : "opacity-0 translate-y-6 pointer-events-none"
+        }`}
+      >
+        <WhatsAppIcon className="size-6" />
+        <span className="font-display font-semibold text-sm">
+          Chat on WhatsApp
+        </span>
+      </a>
+    </>
   );
 };
 

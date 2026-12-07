@@ -1,4 +1,5 @@
-import { faqs } from "../data/content";
+import { faqs, WHATSAPP_URL } from "../data/content";
+import WhatsAppIcon from "../components/whatsapp-icon";
 
 // FAQPage structured data so search engines can show these answers directly.
 const faqSchema = {
@@ -24,17 +25,30 @@ const Faq = () => {
           <h2 className="fade-in-up t-h2 mb-6" data-reveal-delay="0.06s">
             Questions owners ask
           </h2>
-          <p className="fade-in t-small max-w-xs" data-reveal-delay="0.12s">
-            Something else on your mind? Ask me on WhatsApp or through the form
-            below.
-          </p>
+          {/* Help card stays beside the questions while they scroll */}
+          <div className="reveal rounded-2xl border bg-card p-6 max-w-sm">
+            <h3 className="t-h4 mb-2">Still unsure?</h3>
+            <p className="t-small mb-5">
+              Ask me directly on WhatsApp, or send a message through the form
+              below.
+            </p>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 font-display font-semibold text-white transition-transform hover:scale-[1.03]"
+            >
+              <WhatsAppIcon className="size-5" />
+              WhatsApp me
+            </a>
+          </div>
         </div>
         <div className="col-span-4 border-t border-border">
           {faqs.map((f, i) => (
             <details
               key={f.q}
               name="faq"
-              className="faq-item reveal group border-b border-border"
+              className="faq-item reveal group border-b border-border border-l-[3px] border-l-transparent pl-5 transition-colors open:border-l-primary open:bg-card"
               data-reveal-delay={`${0.04 * i}s`}
             >
               <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-6 font-display font-semibold text-foreground text-[1.0625rem] md:text-lg hover:text-primary transition-colors [&::-webkit-details-marker]:hidden">

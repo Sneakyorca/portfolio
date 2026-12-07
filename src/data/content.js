@@ -14,7 +14,7 @@ export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURICo
 export const services = [
   {
     title: "Booking websites",
-    for: "Salons, studios and service businesses",
+    for: "Any business that takes bookings: studios, salons, clinics, coaches and more",
     summary:
       "Customers book on your own site and appointments land in your dashboard, not on a marketplace that takes a cut.",
     includes: [
@@ -69,20 +69,20 @@ export const services = [
 // Things clients have mentioned after launch (paraphrased, not quotes).
 export const outcomes = [
   {
-    title: "Bookings come straight to you",
-    body: "Customers book on your own website and every appointment shows up in your dashboard.",
+    title: "Bookings and enquiries come straight to you",
+    body: "Customers book, order or get in touch on your own website, and it all lands with you.",
   },
   {
-    title: "No more platform fees",
-    body: "Stop paying booking apps like Fresha a cut of every appointment. Your site, your customers.",
+    title: "No platform taking a cut",
+    body: "Stop paying booking apps and marketplaces a share of every sale. Your site, your customers.",
   },
   {
     title: "Built around your business",
     body: "Fully customised to your brand and the way you work, not a template you can't change.",
   },
   {
-    title: "You stay in control",
-    body: "Update opening hours, services, products, prices and promotions yourself, any time.",
+    title: "You update it yourself",
+    body: "Change opening hours, services, products, prices and promotions yourself, any time.",
   },
 ];
 
@@ -97,10 +97,12 @@ export const process = [
   },
   {
     title: "Build",
+    note: "Unlimited revisions",
     body: "I build the site and send you a live preview link. Ask for as many changes as you like before launch, within the scope we agreed.",
   },
   {
     title: "Launch",
+    note: "About 3 weeks",
     body: "Your site goes live on your domain, usually in about 3 weeks, and I walk you through your dashboard.",
   },
 ];
@@ -138,8 +140,8 @@ export const faqs = [
     a: "Yes. From your dashboard you can change opening hours, services, products and prices, manage bookings and run promotions. Bigger changes I handle for you, or they're covered by a care plan.",
   },
   {
-    q: "Will I still pay a booking platform like Fresha?",
-    a: "No. Bookings go through your own website, so there's no platform taking a cut of each appointment. I'll explain any running costs, such as your domain, before we start.",
+    q: "Will I still pay a platform a cut of each sale?",
+    a: "No. Bookings, orders and enquiries go through your own website, so there's no booking app or marketplace taking a share. I'll explain any running costs, such as your domain, before we start.",
   },
   {
     q: "What do I need to get started?",
@@ -171,3 +173,17 @@ export const projectTypes = [
   "Web app",
   "Not sure yet",
 ];
+
+// About section profile. To show a photo, put it in public/assets/ and set
+// photo: "/assets/your-photo.jpg". Until then the initials badge is shown.
+export const profile = {
+  photo: "/assets/abdulmaleek.webp",
+  initials: "AO",
+  name: "Abdulmaleek Odetunde",
+  facts: [
+    "Based in Lagos, Nigeria",
+    "Works remotely, worldwide",
+    "Fastest reply: WhatsApp",
+    "Builds with React, Next.js and Supabase",
+  ],
+};

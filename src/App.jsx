@@ -5,6 +5,7 @@ import Work from "./sections/Work";
 import Skills from "./sections/Skills";
 import Contact from "./sections/Contact";
 import Services from "./sections/Services";
+import Outcomes from "./sections/Outcomes";
 import Process from "./sections/Process";
 import Faq from "./sections/Faq";
 import AiLab from "./sections/AiLab";
@@ -20,6 +21,7 @@ function App() {
         <Hero />
         <Work />
         <Services />
+        <Outcomes />
         <Process />
         <About />
         <Skills />

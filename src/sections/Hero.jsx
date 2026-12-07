@@ -18,7 +18,7 @@ const Hero = () => {
   return (
     <section
       id="hero"
-      className="relative isolate section grid lg:grid-cols-[1.05fr_1fr] items-center gap-x-12 gap-y-16"
+      className="relative isolate section grid lg:grid-cols-[1.05fr_1fr] items-center gap-x-12 gap-y-12 lg:gap-y-16"
     >
       <div
         aria-hidden="true"
@@ -52,7 +52,7 @@ const Hero = () => {
         </h1>
 
         <p className="fade-in t-lead max-w-lg mb-10" data-reveal-delay="0.2s">
-          Booking sites and websites for small businesses, built in React and
+          Websites and booking sites for small businesses, built in React and
           Next.js. Since 2024 I&apos;ve shipped {totalProjects} projects,{" "}
           {clientProjects} of them for paying clients.
         </p>
