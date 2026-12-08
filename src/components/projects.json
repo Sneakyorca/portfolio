@@ -13,7 +13,12 @@
     "image": "/assets/bimgold.webp",
     "link": "https://bimgoldsalon.co.uk/",
     "year": "2026",
-    "stack": ["Next.js", "Supabase"],
+    "stack": [
+      "Next.js",
+      "Supabase",
+      "Stripe",
+      "Brevo"
+    ],
     "accent": "hsl(222 80% 30%)",
     "projectType": "Freelance"
   },
@@ -83,7 +88,10 @@
     "image": "/assets/planet9.webp",
     "link": "https://planet9-cyan.vercel.app/",
     "year": "2026",
-    "stack": ["React", "Tailwind CSS"],
+    "stack": [
+      "React",
+      "Tailwind CSS"
+    ],
     "accent": "hsl(25 95% 53%)",
     "projectType": "Freelance",
     "metricsSource": "Lighthouse · mobile · Nov 2026"
@@ -115,7 +123,12 @@
     "image": "/assets/tradewithnifemi.webp",
     "link": "https://trade-with-nifemi.vercel.app/",
     "year": "2026",
-    "stack": ["React", "Tailwind CSS", "JavaScript", "REST API"],
+    "stack": [
+      "React",
+      "Tailwind CSS",
+      "JavaScript",
+      "REST API"
+    ],
     "accent": "hsl(12 80% 55%)",
     "projectType": "Freelance",
     "metricsSource": "Lighthouse · mobile · Nov 2026"

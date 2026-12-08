@@ -16,7 +16,7 @@ const journey = [
   {
     when: "2026",
     what: "First freelance clients",
-    tools: "Planet 9, TradeWithNifemi, Cravue and two salon brands",
+    tools: "Planet 9, TradeWithNifemi and two salon brands",
   },
   {
     when: "2026",
@@ -88,9 +88,8 @@ const About = () => {
             <p>
               Most of my work so far has been for real clients: a cinematic
               portfolio site for a Lagos film studio, a landing page with
-              performance charts for a trading service, and the platform
-              frontend for a brand marketing agency, plus sites for two salon
-              brands. On my own time I built ResumeIQ, an AI resume reviewer
+              performance charts for a trading service, and booking and shop
+              platforms for two salon brands. On my own time I built ResumeIQ, an AI resume reviewer
               with sign-in, saved reports and PDF export.
             </p>
             <p>
