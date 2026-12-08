@@ -118,7 +118,7 @@ const EnquiryForm = () => {
 
   if (status === "sent") {
     return (
-      <div role="status" className="rounded-xl border bg-card p-8 md:p-10">
+      <div role="status" className="rounded-md border bg-card p-8 md:p-10">
         <p className="t-eyebrow text-primary mb-4">Message sent</p>
         <h3 className="t-h3 mb-3">Thanks, I&apos;ve got your enquiry.</h3>
         <p className="mb-8">
@@ -130,14 +130,14 @@ const EnquiryForm = () => {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex px-6 py-3 rounded-full bg-primary text-primary-foreground dark:text-background font-display font-semibold"
+            className="inline-flex px-6 py-3 rounded-sm bg-primary text-primary-foreground dark:text-background font-display font-semibold"
           >
             Open WhatsApp
           </a>
           <button
             type="button"
             onClick={() => setStatus("idle")}
-            className="px-6 py-3 rounded-full border font-display font-semibold text-foreground cursor-pointer"
+            className="px-6 py-3 rounded-sm border font-display font-semibold text-foreground cursor-pointer"
           >
             Send another
           </button>
@@ -150,7 +150,7 @@ const EnquiryForm = () => {
     <form
       onSubmit={onSubmit}
       noValidate
-      className="rounded-xl border bg-card p-7 md:p-9 space-y-5"
+      className="rounded-md border bg-card p-7 md:p-9 space-y-5"
       aria-label="Project enquiry"
     >
       <div>
@@ -235,7 +235,7 @@ const EnquiryForm = () => {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-primary text-primary-foreground dark:text-background font-display font-semibold hover:bg-primary/90 transition-colors cursor-pointer disabled:opacity-70 disabled:cursor-wait"
+        className="w-full sm:w-auto px-7 py-3.5 rounded-sm bg-primary text-primary-foreground dark:text-background font-display font-semibold hover:bg-primary/90 transition-colors cursor-pointer disabled:opacity-70 disabled:cursor-wait"
       >
         {status === "sending" ? "Sending…" : "Send enquiry"}
       </button>

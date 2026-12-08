@@ -6,8 +6,9 @@
     <title>Abdulmaleek Odetunde — Frontend Developer</title>
     <meta
       name="description"
-      content="Booking websites and business sites for salons, studios and small businesses anywhere. Bookings straight to you, no platform fees. Built by Abdulmaleek Odetunde."
+      content="Booking websites and business sites for salons, studios and small businesses anywhere. Bookings come straight to you, not through a marketplace. Built by Abdulmaleek Odetunde."
     />
+    <link rel="canonical" href="https://portfolio-puce-eta-57.vercel.app/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta
       name="theme-color"
@@ -28,9 +29,17 @@
     />
     <meta
       property="og:description"
-      content="Booking websites and business sites for small businesses. Bookings straight to you, no platform fees."
+      content="Booking websites and business sites for small businesses. Bookings come straight to you, not through a marketplace."
     />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:url" content="https://portfolio-puce-eta-57.vercel.app/" />
+    <meta property="og:image" content="https://portfolio-puce-eta-57.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Abdulmaleek Odetunde, frontend developer: booking sites and business websites"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@sneakyorca" />
 
     <!-- Apply the saved/system theme before first paint to avoid a light flash -->
@@ -47,6 +56,163 @@
       })();
     </script>
 
+    <!-- Intro: plays once per session, homepage only, never with reduced motion.
+         Decided before first paint so there is no flash either way. -->
+    <script>
+      (function () {
+        try {
+          var path = location.pathname.replace(/\/+$/, "") || "/";
+          var seen = sessionStorage.getItem("introSeen");
+          var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (path === "/" && !seen && !reduce) {
+            document.documentElement.classList.add("intro-play", "intro-lock");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      /* Work-reel intro. Everything moves with transform/opacity only. */
+      #intro { display: none; }
+      .intro-lock, .intro-lock body { overflow: hidden; }
+      /* Keep the scrollbar's space while locked so nothing shifts on unlock. */
+      .intro-lock { scrollbar-gutter: stable; }
+      .intro-play #intro {
+        display: grid;
+        place-items: center;
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        color: #ece7e0;
+        font-family: "Bricolage Grotesque", system-ui, sans-serif;
+        cursor: pointer;
+      }
+      /* Hold every intro animation until the first frame is on screen. */
+      .intro-play:not(.intro-go) #intro * { animation-play-state: paused; }
+      #intro .intro-bg {
+        position: absolute;
+        inset: 0;
+        background: #101319;
+        transition: opacity 0.6s ease 0.1s;
+      }
+      .intro-land #intro { pointer-events: none; }
+      .intro-land #intro .intro-bg { opacity: 0; }
+
+      /* Corner labels and the big counter */
+      #intro .intro-ui {
+        position: absolute;
+        inset: clamp(1.25rem, 3vw, 2.5rem);
+        display: grid;
+        grid-template: auto 1fr auto / 1fr auto;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+      }
+      .intro-land #intro .intro-ui { opacity: 0; }
+      #intro .intro-brand { font-weight: 800; letter-spacing: -0.04em; font-size: 1.25rem; }
+      #intro .intro-brand i { font-style: normal; color: #e8573a; }
+      #intro .intro-meta {
+        font: 500 0.7rem/1.6 "JetBrains Mono", ui-monospace, monospace;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #8a8f98;
+      }
+      #intro .intro-tr { justify-self: end; text-align: right; }
+      #intro .intro-bl { grid-row: 3; align-self: end; }
+      #intro .intro-count {
+        grid-row: 3;
+        grid-column: 2;
+        align-self: end;
+        font-weight: 800;
+        letter-spacing: -0.05em;
+        line-height: 0.8;
+        font-size: clamp(3.5rem, 2rem + 7vw, 9rem);
+        font-variant-numeric: tabular-nums;
+        counter-reset: n var(--num);
+        animation: intro-count 1.05s cubic-bezier(0.3, 0, 0.2, 1) 0.05s both;
+      }
+      #intro .intro-count::after { content: counter(n, decimal-leading-zero); }
+      @property --num { syntax: "<integer>"; inherits: false; initial-value: 0; }
+      @keyframes intro-count { from { --num: 0; } to { --num: 100; } }
+
+      /* The browser-window frame the screenshots play in. Sized in container
+         units so its bar matches the hero card's bar once it lands there. */
+      #intro .intro-frame {
+        position: relative;
+        width: min(72vw, calc(56vh * 1.6), 960px);
+        container-type: inline-size;
+        display: grid;
+        border-radius: 6px;
+        overflow: hidden;
+        background: #1a1e26;
+        box-shadow: 0 40px 120px -40px rgb(0 0 0 / 0.85);
+        outline: 1px solid rgb(255 255 255 / 0.08);
+        animation: intro-frame-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+        transition:
+          transform 0.8s cubic-bezier(0.65, 0, 0.25, 1),
+          opacity 0.25s ease;
+      }
+      @media (max-width: 640px) {
+        #intro .intro-frame { width: 86vw; }
+      }
+      @keyframes intro-frame-in {
+        from { scale: 0.82; translate: 0 8vh; opacity: 0; }
+      }
+      #intro .intro-slide {
+        grid-area: 1 / 1;
+        display: block;
+        background: #1a1e26;
+        overflow: hidden;
+        opacity: 0;
+        animation: intro-show 0.01s steps(1, start) forwards;
+      }
+      #intro .intro-slide:first-child { opacity: 1; animation: none; }
+      .intro-land #intro .intro-slide { opacity: 1; animation: none; }
+      #intro .intro-bar {
+        display: flex;
+        align-items: center;
+        gap: 1.3cqw;
+        height: 5.6cqw;
+        padding: 0 2.8cqw;
+        background: #161a21;
+        border-bottom: 1px solid rgb(255 255 255 / 0.08);
+        font: 2.35cqw/1 "JetBrains Mono", ui-monospace, monospace;
+        color: #8a8f98;
+      }
+      #intro .intro-bar b {
+        width: 1.4cqw;
+        height: 1.4cqw;
+        border-radius: 50%;
+        background: rgb(255 255 255 / 0.2);
+      }
+      #intro .intro-bar span { margin-left: 1.6cqw; }
+      #intro .intro-slide img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        object-position: top;
+        animation: intro-drift 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+        animation-delay: inherit;
+      }
+      @keyframes intro-show { to { opacity: 1; } }
+      @keyframes intro-drift { from { scale: 1.12; } }
+
+      /* Handoff: the frame flies onto the front hero card (vars set in JS),
+         or, with no card on screen, sinks away. */
+      .intro-land.intro-target #intro .intro-frame {
+        transform: translate(var(--tx), var(--ty)) rotate(-1deg) scale(var(--ts));
+        box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.45);
+      }
+      .intro-land:not(.intro-target) #intro .intro-frame {
+        transform: translateY(-4vh) scale(0.9);
+        opacity: 0;
+        transition-duration: 0.6s;
+      }
+      .intro-landed #intro .intro-frame { opacity: 0; }
+      /* Skipping fast-forwards to a quicker handoff. */
+      .intro-fast #intro .intro-frame { transition-duration: 0.45s, 0.2s; }
+      .intro-fast #intro .intro-bg { transition-delay: 0s; transition-duration: 0.4s; }
+    </style>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -55,6 +221,82 @@
     />
   </head>
   <body>
+    <!-- Intro: a quick reel of real work that lands as the hero's front card
+         (see the head script). Decorative: the page is fully rendered
+         underneath, so screen readers and crawlers skip it. -->
+    <div id="intro" aria-hidden="true" title="Skip intro">
+      <div class="intro-bg"></div>
+      <div class="intro-ui">
+        <span class="intro-brand">abdulmaleek<i>.</i>dev</span>
+        <span class="intro-meta intro-tr">Selected work<br />2024 – 2026</span>
+        <span class="intro-meta intro-bl">Websites for small businesses<br />Click or press any key to skip</span>
+        <span class="intro-count"></span>
+      </div>
+      <div class="intro-frame">
+        <!-- intro-slides: filled from heroStack in src/data/projects.json (vite.config.js) -->
+      </div>
+    </div>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        if (!root.classList.contains("intro-play")) return;
+        var el = document.getElementById("intro");
+        var frame = el.querySelector(".intro-frame");
+        var LAND_AT = 1150; // ms after the first painted frame
+        var FLY = 800; // matches the frame's transform transition
+        var started = false, landing = false, done = false;
+
+        function finish() {
+          if (done) return;
+          done = true;
+          root.classList.add("intro-land", "intro-landed");
+          root.classList.remove("intro-lock");
+          el.remove();
+          try { sessionStorage.setItem("introSeen", "1"); } catch (e) {}
+          removeEventListener("keydown", skip);
+        }
+        // Fly the frame onto the hero's front card if it is on screen.
+        function land(fast) {
+          if (landing) return;
+          landing = true;
+          if (fast) root.classList.add("intro-fast");
+          var card = document.querySelector(".showcase-card");
+          if (card) {
+            var r = card.getBoundingClientRect();
+            var f = frame.getBoundingClientRect();
+            if (r.width && r.top < innerHeight * 0.85 && r.bottom > 0) {
+              // Undo the card's -1deg tilt from its bounding box.
+              var w = r.width - r.height * Math.sin(Math.PI / 180);
+              frame.style.setProperty("--ts", (w / frame.offsetWidth).toFixed(4));
+              frame.style.setProperty("--tx", (r.left + r.width / 2 - (f.left + f.width / 2)).toFixed(1) + "px");
+              frame.style.setProperty("--ty", (r.top + r.height / 2 - (f.top + f.height / 2)).toFixed(1) + "px");
+              root.classList.add("intro-target");
+            }
+          }
+          root.classList.add("intro-land");
+          setTimeout(function () {
+            root.classList.add("intro-landed");
+            setTimeout(finish, 260);
+          }, fast ? 450 : FLY);
+        }
+        function go() {
+          if (started) return;
+          started = true;
+          root.classList.add("intro-go");
+          setTimeout(function () { land(false); }, LAND_AT);
+          setTimeout(finish, LAND_AT + FLY + 1200); // safety net
+        }
+        function skip() {
+          if (done) return;
+          go();
+          land(true);
+        }
+        el.addEventListener("click", skip);
+        addEventListener("keydown", skip);
+        // Start once the first frame is painted (double rAF).
+        requestAnimationFrame(function () { requestAnimationFrame(go); });
+      })();
+    </script>
     <div
       id="root"
       class="font-body bg-background dark:bg-background transition-colors duration-500 text-body"

@@ -1,3 +1,3 @@
 {
-  "rewrites": [{ "source": "/hire", "destination": "/index.html" }]
+  "rewrites": [{ "source": "/hire", "destination": "/hire.html" }]
 }

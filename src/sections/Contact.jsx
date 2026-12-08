@@ -42,7 +42,7 @@ const CopyEmail = () => {
     <button
       type="button"
       onClick={copy}
-      className="t-meta shrink-0 px-3 py-2 rounded-full border text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+      className="t-meta shrink-0 px-3 py-2 rounded-sm border text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
     >
       <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
     </button>
@@ -51,9 +51,11 @@ const CopyEmail = () => {
 
 const Contact = () => {
   return (
-    <section id="contact" className="section">
+    // Full-bleed coral band: the page ends on its call to action.
+    <section id="contact" className="bg-[hsl(12_62%_46%)]">
+      <div className="w-full max-w-[90rem] mx-auto px-4 sm:px-6 md:px-12 lg:px-20 py-16 md:py-24">
       {/* A dark island: the dark theme tokens apply inside it in both modes */}
-      <div className="dark rounded-[2rem] border border-border bg-background text-body px-6 py-12 sm:px-10 md:p-14 lg:p-16 shadow-[0_40px_80px_-40px_rgb(0_0_0/0.5)]">
+      <div className="dark rounded-md border border-border bg-background text-body px-6 py-12 sm:px-10 md:p-14 lg:p-16 shadow-[0_40px_80px_-40px_rgb(0_0_0/0.5)]">
         <p className="title fade-in">Contact</p>
         <h2 className="fade-in-up t-display mb-12" data-reveal-delay="0.06s">
           Let&apos;s build
@@ -72,7 +74,7 @@ const Contact = () => {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-4 rounded-xl border bg-card p-5 mb-8 hover:border-[#25D366]/60 transition-colors"
+              className="group flex items-center gap-4 rounded-md border bg-card p-5 mb-8 hover:border-[#25D366]/60 transition-colors"
             >
               <span className="grid place-items-center size-12 shrink-0 rounded-full bg-[#25D366] text-white">
                 <WhatsAppIcon className="size-6" />
@@ -142,6 +144,7 @@ const Contact = () => {
           </div>
         </div>
       </div>
+      </div>
     </section>
   );
 };
@@ -157,7 +160,7 @@ const Socials = ({ info }) => {
       className="reveal flex justify-between items-center py-5 border-b border-border group"
       data-reveal-delay={delay}
     >
-      <span className="inline-block p-3 rounded-full bg-secondary/50 mr-4 text-gray-500 dark:text-gray-400 group-hover:bg-primary/10 group-hover:text-primary group-active:bg-primary/10 group-active:text-primary transition-all duration-300">
+      <span className="inline-block p-3 rounded-sm bg-secondary/50 mr-4 text-gray-500 dark:text-gray-400 group-hover:bg-primary/10 group-hover:text-primary group-active:bg-primary/10 group-active:text-primary transition-all duration-300">
         {info.id == 1 ? (
           <svg
             xmlns="http://www.w3.org/2000/svg"

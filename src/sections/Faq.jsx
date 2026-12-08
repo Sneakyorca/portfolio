@@ -26,7 +26,7 @@ const Faq = () => {
             Questions owners ask
           </h2>
           {/* Help card stays beside the questions while they scroll */}
-          <div className="reveal rounded-2xl border bg-card p-6 max-w-sm">
+          <div className="reveal rounded-md border bg-card p-6 max-w-sm">
             <h3 className="t-h4 mb-2">Still unsure?</h3>
             <p className="t-small mb-5">
               Ask me directly on WhatsApp, or send a message through the form
@@ -36,7 +36,7 @@ const Faq = () => {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 font-display font-semibold text-white transition-transform hover:scale-[1.03]"
+              className="inline-flex items-center gap-2 rounded-sm bg-[#25D366] px-5 py-2.5 font-display font-semibold text-white transition-transform hover:scale-[1.03]"
             >
               <WhatsAppIcon className="size-5" />
               WhatsApp me

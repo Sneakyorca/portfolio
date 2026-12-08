@@ -4,6 +4,9 @@ import { flushSync } from "react-dom";
 const ThemeContext = createContext();
 
 const getInitialTheme = () => {
+  // Pre-rendering on the server: nothing renders from the theme, so any
+  // value works; the browser corrects it on mount.
+  if (typeof window === "undefined") return "light";
   try {
     const saved = localStorage.getItem("theme");
     if (saved) return saved;

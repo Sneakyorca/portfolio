@@ -1,0 +1,64 @@
+# The project robot. After you change src/data/projects.json on main, this
+# opens every new or changed project's live site, saves the screenshot and
+# scroll-through clip, runs Lighthouse, and commits the results. Vercel then
+# publishes them. See PROJECTS.md, "Let GitHub do it".
+name: Project media and scores
+
+on:
+  push:
+    branches: [main]
+    paths: [src/data/projects.json]
+  workflow_dispatch:
+    inputs:
+      redo:
+        description: 'Slugs to re-capture and re-score, separated by spaces (or "all"). Leave empty to just fill in what is missing.'
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+# One run at a time; a newer change waits for the current run to finish.
+concurrency:
+  group: project-media
+  cancel-in-progress: false
+
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install ffmpeg and fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji fonts-noto-cjk > /dev/null
+
+      - name: Capture media and run Lighthouse
+        id: auto
+        env:
+          BROWSER_PATH: /usr/bin/google-chrome
+          REDO: ${{ inputs.redo }}
+        run: node scripts/projects/cli.mjs auto $REDO
+
+      - name: Commit what changed
+        if: always()
+        env:
+          SUMMARY: ${{ steps.auto.outputs.summary }}
+        run: |
+          git add src/data/projects.json public/assets public/media
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit."
+            exit 0
+          fi
+          git config user.name "project-robot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add project media and scores" -m "${SUMMARY:-Updated by the project robot.}"
+          # If you pushed again meanwhile, put this commit on top of yours.
+          git pull --rebase origin main
+          git push origin HEAD:main

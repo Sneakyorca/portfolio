@@ -51,7 +51,7 @@ const WhatsAppFloat = () => {
             target="_blank"
             rel="noopener noreferrer"
             {...hiddenProps}
-            className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] py-3 font-display font-semibold text-white"
+            className="flex items-center justify-center gap-2 rounded-sm bg-[#25D366] py-3 font-display font-semibold text-white"
           >
             <WhatsAppIcon className="size-5" />
             WhatsApp
@@ -59,7 +59,7 @@ const WhatsAppFloat = () => {
           <a
             href="#contact"
             {...hiddenProps}
-            className="flex items-center justify-center rounded-full bg-primary py-3 font-display font-semibold text-primary-foreground dark:text-background"
+            className="flex items-center justify-center rounded-sm bg-primary py-3 font-display font-semibold text-primary-foreground dark:text-background"
           >
             Start a project
           </a>
@@ -73,7 +73,7 @@ const WhatsAppFloat = () => {
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
         {...hiddenProps}
-        className={`hidden md:flex group fixed z-40 right-8 bottom-8 items-center gap-2 rounded-full bg-[#25D366] text-white p-3.5 pr-5 shadow-[0_10px_30px_-8px_rgb(0_0_0/0.45)] transition-all duration-500 ease-out hover:scale-105 ${
+        className={`hidden md:flex group fixed z-40 right-8 bottom-8 items-center gap-2 rounded-md bg-[#25D366] text-white p-3.5 pr-5 shadow-[0_10px_30px_-8px_rgb(0_0_0/0.45)] transition-all duration-500 ease-out hover:scale-105 ${
           shown
             ? "opacity-100 translate-y-0"
             : "opacity-0 translate-y-6 pointer-events-none"

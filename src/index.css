@@ -9,7 +9,9 @@ html {
   box-sizing: border-box;
 }
 
-:root {
+/* .band-invert: a full-bleed band in the opposite theme (Process). */
+:root,
+.dark .band-invert {
   --background: 40 33% 96%;
   --foreground: 220 20% 12%;
   --primary: 12 80% 55%;
@@ -17,8 +19,8 @@ html {
   --secondary: 40 15% 88%;
   --muted: 40 15% 90%;
   --muted-foreground: 220 10% 46%;
-  --card: 40 25% 93%;
-  --border: 40 15% 85%;
+  --card: 40 30% 99%;
+  --border: 40 14% 82%;
   --body: 220 9% 34%;
 
   --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -27,7 +29,8 @@ html {
   --motion-distance-x: 36px;
 }
 
-.dark {
+.dark,
+.light .band-invert {
   --background: 220 20% 8%;
   --foreground: 40 20% 90%;
   --primary: 12 80% 58%;
@@ -156,8 +159,9 @@ html {
 #skills {
   @apply pt-28 md:pt-32 md:mb-40 mb-24;
 }
-#contact {
-  @apply pt-28 md:pt-32;
+/* Contact is a full-bleed band; the footer sits right under it. */
+main:has(#contact) + footer {
+  margin-top: 0;
 }
 .badge {
   @apply inline-block font-mono text-[0.6875rem] leading-none py-1.5 px-2.5 bg-muted text-foreground/75 rounded-md;
@@ -420,8 +424,20 @@ p {
 }
 
 /* ---------- Hero showcase (fanned project screenshots) ---------- */
+/* 3D stage: the stack tilts toward the pointer (useTilt sets --rx/--ry) and
+   each card sits at its own depth (--z), so they part in parallax. */
+.showcase-stage {
+  perspective: 1400px;
+  padding: 2rem 1rem;
+  margin: -2rem -1rem;
+}
+.showcase {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
 .showcase-card {
-  transform: translate(var(--x), var(--y)) rotate(var(--r));
+  transform: translate(var(--x), var(--y)) translateZ(var(--z, 0px))
+    rotate(var(--r));
   transition:
     transform 0.8s var(--motion-ease),
     box-shadow 0.4s ease;
@@ -438,10 +454,13 @@ p {
 }
 @media (hover: hover) {
   .showcase:hover .showcase-card {
-    transform: translate(var(--sx), var(--sy)) rotate(var(--sr));
+    transform: translate(var(--sx), var(--sy))
+      translateZ(calc(var(--z, 0px) * 1.6)) rotate(var(--sr));
   }
+  /* In a 3D stack depth decides what is in front, so lift the hovered card */
   .showcase .showcase-card:hover {
-    transform: translate(var(--sx), var(--sy)) rotate(0deg) scale(1.05);
+    transform: translate(var(--sx), var(--sy)) translateZ(190px) rotate(0deg)
+      scale(1.02);
     z-index: 10 !important;
     box-shadow:
       0 1px 2px hsl(220 30% 5% / 0.1),
@@ -563,4 +582,140 @@ p {
   .milestone {
     transition: none;
   }
+}
+
+/* ---------- Work screenshots: tilt toward the pointer, light follows ----------
+   useTilt sets --rx/--ry/--gx/--gy/--tilt-on on the link. */
+.tilt-shot {
+  position: relative;
+  transform: perspective(1100px) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg)) translateY(calc(var(--tilt-on, 0) * -4px));
+  will-change: transform;
+}
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--gx, 50%) var(--gy, 50%),
+    rgb(255 255 255 / 0.22),
+    transparent 55%
+  );
+  opacity: var(--tilt-on, 0);
+  mix-blend-mode: soft-light;
+}
+
+/* ---------- Page transition between the homepage and /hire ----------
+   Cross-document View Transitions (Chromium); other browsers just navigate.
+   Scoped to the "page-nav" type so the theme toggle's reveal is unaffected. */
+@view-transition {
+  navigation: auto;
+  types: page-nav;
+}
+html:active-view-transition-type(page-nav)::view-transition-old(root) {
+  animation: page-out 0.28s cubic-bezier(0.4, 0, 1, 1) both;
+}
+html:active-view-transition-type(page-nav)::view-transition-new(root) {
+  animation: page-in 0.5s var(--motion-ease) both;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.99);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+/* ---------- Hero intro + scroll scatter (both on the cards' own
+   `translate`/`rotate` properties, which compose with the pose, tilt and
+   hover living in `transform`) ---------- */
+.showcase-card {
+  /* Scroll scatter: --s (0→1) is set on .showcase-stage while scrolling. */
+  translate: calc(var(--dx, 0px) * var(--s, 0))
+    calc(var(--dy, 0px) * var(--s, 0)) calc(var(--dz, 0px) * var(--s, 0));
+  rotate: y calc(var(--dry, 0deg) * var(--s, 0));
+  /* Intro: fly in from deep space, front card last. `backwards` so the
+     scatter values take over again once it has played. */
+  animation: card-intro 1.1s var(--motion-ease) backwards;
+  animation-delay: calc(0.15s + var(--n, 0) * 0.1s);
+}
+@keyframes card-intro {
+  from {
+    translate: 0 60px -900px;
+    rotate: x 40deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase-card {
+    animation: none;
+    translate: none;
+    rotate: none;
+  }
+}
+
+/* Outcomes band: words fill from faint to solid as the band scrolls past */
+.fill-word {
+  /* 0.5 keeps even unfilled words above 3:1 contrast on the band */
+  opacity: 0.5;
+  transition: opacity 0.35s ease;
+}
+.fill-word.is-reached {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fill-word {
+    opacity: 1;
+    transition: none;
+  }
+}
+
+/* ---------- Work: case studies stack like a deck (large screens only) ----------
+   Each card pins a little lower than the last so earlier ones peek out;
+   --covered (set in Work.jsx) shrinks and dims a card as the next covers it. */
+@media (min-width: 1024px) and (min-height: 820px) and (prefers-reduced-motion: no-preference) {
+  .deck {
+    gap: 6rem;
+  }
+  .deck-card {
+    position: sticky;
+    top: calc(6.5rem + var(--i, 0) * 1.25rem);
+    padding: 2.5rem;
+    border: 1px solid hsl(var(--border));
+    border-radius: 6px;
+    background: hsl(var(--background));
+    box-shadow: 0 -24px 60px -40px rgb(0 0 0 / 0.35);
+    transform: scale(calc(1 - var(--covered, 0) * 0.06));
+    transform-origin: 50% 0;
+    filter: brightness(calc(1 - var(--covered, 0) * 0.08));
+    /* No fade-in here: a card fading in while it slides over the pinned one
+       showed both cards' text at once. */
+    opacity: 1;
+  }
+}
+
+/* Work-reel intro (see index.html): the reel's last frame lands exactly on
+   the front card, so that card waits hidden in its final pose. The others
+   hold their fly-in until the handoff starts (.intro-land). */
+.intro-play .showcase-card {
+  animation-delay: calc(0.1s + var(--n, 0) * 0.09s);
+}
+.intro-play:not(.intro-land) .showcase-card {
+  animation-play-state: paused;
+}
+.intro-play .showcase-card:first-child {
+  animation: none;
+}
+.intro-play:not(.intro-landed) .showcase-card:first-child {
+  opacity: 0;
 }

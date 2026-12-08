@@ -1,13 +1,13 @@
-import aiProjects from "../components/ai-projects.json";
+import { products as aiProjects } from "../data/projects";
 
 const ARROW =
   "M12 2.25a.75.75 0 0 1 .75.75v16.19l6.22-6.22a.75.75 0 1 1 1.06 1.06l-7.5 7.5a.75.75 0 0 1-1.06 0l-7.5-7.5a.75.75 0 1 1 1.06-1.06l6.22 6.22V3a.75.75 0 0 1 .75-.75Z";
 
 /**
  * Side projects built quickly with AI tools. Kept separate from client work
- * and labelled clearly. Renders nothing until ai-projects.json has entries.
+ * Renders nothing until projects.json has entries under "products".
  *
- * Entry shape: { title, summary, link, builtWith: ["Claude Code"], stack: ["Next.js"] }
+ * Entries come from the "products" list in src/data/projects.json.
  */
 const AiLab = () => {
   if (!aiProjects.length) return null;
@@ -16,17 +16,17 @@ const AiLab = () => {
     <section id="lab" className="section">
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14">
         <div>
-          <p className="title fade-in">Built with AI</p>
+          <p className="title fade-in">Products</p>
           <h2 className="fade-in-up t-h2" data-reveal-delay="0.06s">
-            Experiments
+            Products I&apos;ve launched
           </h2>
         </div>
         <p
           className="fade-in t-lead max-w-md lg:text-right"
           data-reveal-delay="0.12s"
         >
-          Side projects I built quickly with AI tools, to test ideas and learn
-          new stacks.
+          My own products, designed, built and shipped end to end, using AI
+          tools to move fast.
         </p>
       </div>
 
@@ -44,11 +44,11 @@ const AiLab = () => {
               href={p.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex h-full flex-col rounded-2xl border bg-card overflow-hidden transition-transform duration-500 hover:-translate-y-1"
+              className="group flex h-full flex-col rounded-md border bg-card overflow-hidden transition-transform duration-500 hover:-translate-y-1"
             >
               {p.image && (
                 <div className="p-2.5 pb-0">
-                  <div className="rounded-t-lg overflow-hidden border border-b-0 border-border/70">
+                  <div className="rounded-t-sm overflow-hidden border border-b-0 border-border/70">
                     <div className="flex items-center gap-1.5 px-3 h-6 border-b border-border/70 bg-background/60">
                       <span className="size-1.5 rounded-full bg-foreground/15" />
                       <span className="size-1.5 rounded-full bg-foreground/15" />

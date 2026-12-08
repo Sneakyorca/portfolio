@@ -1,19 +1,20 @@
-import { carePlan, process, WHATSAPP_URL } from "../data/content";
+import { process, WHATSAPP_URL } from "../data/content";
 import { useScrollProgress } from "../hooks/useScrollProgress";
 
 const Process = () => {
   const trackRef = useScrollProgress({ start: 0.85, end: 0.5 });
   return (
-    <section id="process" className="section">
-      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14">
-        <div>
-          <p className="title fade-in">Process</p>
-          <h2 className="fade-in-up t-h2" data-reveal-delay="0.06s">
-            How we&apos;ll work
-          </h2>
-        </div>
+    // Full-bleed band in the opposite theme (see .band-invert in index.css)
+    // so the page changes surface here.
+    <section id="process" className="band-invert bg-background text-body py-24 md:py-36">
+      <div className="w-full max-w-[90rem] mx-auto px-6 md:px-12 lg:px-20">
+      <div className="mb-16 max-w-3xl">
+        <p className="title fade-in">Process</p>
+        <h2 className="fade-in-up t-h2 mb-5" data-reveal-delay="0.06s">
+          How we&apos;ll work
+        </h2>
         <p
-          className="fade-in t-lead max-w-md lg:text-right"
+          className="fade-in t-lead max-w-xl"
           data-reveal-delay="0.12s"
         >
           From first message to launch in about 3 weeks, with a live preview and
@@ -46,31 +47,23 @@ const Process = () => {
         ))}
       </ol>
 
-      <div className="reveal mt-24 rounded-xl border bg-card p-8 md:p-10 grid gap-10 lg:grid-cols-[1fr_1.6fr]">
-        <div className="flex flex-col">
-          <p className="t-eyebrow text-primary mb-4">After launch</p>
-          <h3 className="t-h3 mb-4">Monthly care and revisions</h3>
-          <p className="mb-8 max-w-sm">
-            Your site stays secure, backed up and up to date, and you can send
-            changes whenever you need them.
-          </p>
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-auto self-start inline-flex items-center gap-2 px-6 py-3 rounded-full border font-display font-semibold text-foreground hover:bg-foreground hover:text-background transition-colors duration-300"
-          >
-            Ask about care plans
-          </a>
-        </div>
-        <ul className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
-          {carePlan.map((item) => (
-            <li key={item.title} className="border-t border-border pt-5">
-              <h4 className="t-h4 mb-1.5">{item.title}</h4>
-              <p className="t-small">{item.body}</p>
-            </li>
-          ))}
-        </ul>
+      <div className="reveal mt-20 flex flex-col gap-6 border-t border-border pt-8 md:flex-row md:items-center md:justify-between">
+        <p className="t-lead max-w-2xl">
+          <span className="font-display font-semibold text-foreground">
+            After launch:
+          </span>{" "}
+          monthly care with backups, security updates and changes whenever you
+          need them.
+        </p>
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="shrink-0 self-start md:self-auto inline-flex items-center gap-2 px-6 py-3 rounded-sm border font-display font-semibold text-foreground hover:bg-foreground hover:text-background transition-colors duration-300"
+        >
+          Ask about care plans
+        </a>
+      </div>
       </div>
     </section>
   );

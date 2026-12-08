@@ -33,18 +33,14 @@ const Portrait = () =>
       width={640}
       height={800}
       loading="lazy"
-      className="w-full aspect-[4/5] rounded-2xl object-cover object-[50%_30%] border"
+      className="w-full aspect-[4/5] rounded-md object-cover object-[50%_30%] border"
     />
   ) : (
     <div
       role="img"
       aria-label={profile.name}
-      className="relative w-full aspect-[4/5] rounded-2xl border bg-card overflow-hidden grid place-items-center"
+      className="relative w-full aspect-[4/5] rounded-md border bg-card overflow-hidden grid place-items-center"
     >
-      <span
-        aria-hidden="true"
-        className="absolute -right-10 -bottom-10 size-48 rounded-full bg-primary/10"
-      />
       <span className="relative font-display font-bold text-[5.5rem] leading-none tracking-tighter text-foreground">
         {profile.initials}
         <span className="text-primary">.</span>
@@ -61,9 +57,9 @@ const About = () => {
         A bit about me
       </h2>
 
-      <div className="grid gap-12 lg:grid-cols-[17rem_1fr] lg:gap-16">
+      <div className="grid gap-12 lg:grid-cols-[22rem_1fr] lg:gap-16">
         {/* Portrait and quick facts stay in view while the story scrolls */}
-        <aside className="reveal self-start lg:sticky lg:top-32 max-w-xs">
+        <aside className="reveal self-start lg:sticky lg:top-32 max-w-sm">
           <Portrait />
           <ul className="mt-6 space-y-2.5">
             {profile.facts.map((fact) => (
@@ -86,21 +82,9 @@ const About = () => {
               React and Next.js apps.
             </p>
             <p>
-              Most of my work so far has been for real clients: a cinematic
-              portfolio site for a Lagos film studio, a landing page with
-              performance charts for a trading service, and booking and shop
-              platforms for two salon brands. On my own time I built ResumeIQ, an AI resume reviewer
-              with sign-in, saved reports and PDF export.
-            </p>
-            <p>
               The part I enjoy most is the detail people feel but rarely notice:
               spacing, motion that has a reason, and pages that still load fast
               on a phone.
-            </p>
-            <p>
-              I build with AI tools like Claude Code, ChatGPT and GitHub
-              Copilot. They let me ship faster and try more ideas, and I review
-              and test everything myself before it goes live.
             </p>
           </div>
 

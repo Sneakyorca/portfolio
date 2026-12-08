@@ -101,7 +101,7 @@ const Navbar = () => {
 
             <button
               onClick={toggleTheme}
-              className="relative w-10 h-10 rounded-full flex items-center justify-center bg-secondary text-foreground hover:bg-secondary/80 active:bg-secondary/80 transition-all duration-300 cursor-pointer"
+              className="relative w-10 h-10 rounded-sm flex items-center justify-center bg-secondary text-foreground hover:bg-secondary/80 active:bg-secondary/80 transition-all duration-300 cursor-pointer"
               aria-label="Toggle theme"
             >
               <svg
@@ -142,7 +142,7 @@ const Navbar = () => {
                   setMobileOpen(false);
                 }
               }}
-              className="md:hidden w-10 h-10 rounded-full flex items-center justify-center bg-secondary text-foreground cursor-pointer"
+              className="md:hidden w-10 h-10 rounded-sm flex items-center justify-center bg-secondary text-foreground cursor-pointer"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"

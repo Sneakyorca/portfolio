@@ -1,12 +1,14 @@
 import Magnetic from "../components/magnetic";
+import CountUp from "../components/count-up";
 import RotatingWord from "../components/rotating-word";
 import HeroShowcase from "../components/hero-showcase";
-import { clientProjects, totalProjects } from "../components/work-stats";
+import { totalProjects } from "../data/projects";
 
+// Outcomes, not inputs. Every number here is also stated on /hire.
 const stats = [
-  { value: "2+", label: "Years building" },
-  { value: String(totalProjects), label: "Projects shipped" },
-  { value: String(clientProjects), label: "For clients" },
+  { value: "100+", label: "Bookings taken" },
+  { value: "96–99", label: "Lighthouse score" },
+  { value: String(totalProjects), label: "Sites shipped" },
 ];
 
 const ARROW_RIGHT =
@@ -38,7 +40,7 @@ const Hero = () => {
         </p>
 
         <h1
-          className="fade-in-up t-display hero-title mb-8"
+          className="t-display hero-title mb-8"
           data-reveal-delay="0.12s"
         >
           I build
@@ -51,10 +53,10 @@ const Hero = () => {
           />
         </h1>
 
-        <p className="fade-in t-lead max-w-lg mb-10" data-reveal-delay="0.2s">
-          Websites and booking sites for small businesses, built in React and
-          Next.js. Since 2024 I&apos;ve shipped {totalProjects} projects,{" "}
-          {clientProjects} of them for paying clients.
+        <p className="t-lead max-w-lg mb-10">
+          Booking sites, online shops and business websites that bring
+          customers straight to you, not to a marketplace. Built in React and
+          Next.js.
         </p>
 
         <div
@@ -64,7 +66,7 @@ const Hero = () => {
           <Magnetic>
             <a
               href="#contact"
-              className="group/cta flex items-center gap-2 px-7 py-3.5 rounded-full bg-primary text-primary-foreground dark:text-background hover:bg-primary/90 hover:shadow-[0_8px_24px_-8px_hsl(var(--primary)/0.6)] transition-[background-color,box-shadow] duration-300"
+              className="group/cta flex items-center gap-2 px-7 py-3.5 rounded-sm bg-primary text-primary-foreground dark:text-background hover:bg-primary/90 hover:shadow-[0_8px_24px_-8px_hsl(var(--primary)/0.6)] transition-[background-color,box-shadow] duration-300"
             >
               Start a project
               <svg
@@ -78,10 +80,11 @@ const Hero = () => {
               </svg>
             </a>
           </Magnetic>
-          <Magnetic>
+          {/* Phones have the sticky bottom bar; dropping this keeps the work in view */}
+          <Magnetic className="max-sm:hidden">
             <a
               href="#work"
-              className="inline-block px-7 py-3.5 rounded-full text-foreground border hover:bg-muted/60 transition-colors duration-300"
+              className="inline-block px-7 py-3.5 rounded-sm text-foreground border hover:bg-muted/60 transition-colors duration-300"
             >
               See my work
             </a>
@@ -98,15 +101,15 @@ const Hero = () => {
               className="flex flex-col-reverse px-4 sm:px-6 first:pl-0 last:pr-0"
             >
               <dt className="t-meta text-muted-foreground mt-2">{s.label}</dt>
-              <dd className="font-display font-extrabold text-foreground text-3xl md:text-4xl leading-none tracking-tight">
-                {s.value}
+              <dd className="font-display font-extrabold text-foreground text-3xl md:text-4xl leading-none tracking-tight tabular-nums">
+                <CountUp value={s.value} />
               </dd>
             </div>
           ))}
         </dl>
       </div>
 
-      <div className="slide-in-right" data-reveal-delay="0.25s">
+      <div>
         <HeroShowcase />
       </div>
 

@@ -1,5 +1,6 @@
+import { useEffect, useRef } from "react";
 import ProjectCard from "../components/projects-card";
-import { visibleMoreWork as moreWork } from "../components/work-stats";
+import { moreWork } from "../data/projects";
 
 const ARROW =
   "M12 2.25a.75.75 0 0 1 .75.75v16.19l6.22-6.22a.75.75 0 1 1 1.06 1.06l-7.5 7.5a.75.75 0 0 1-1.06 0l-7.5-7.5a.75.75 0 1 1 1.06-1.06l6.22 6.22V3a.75.75 0 0 1 .75-.75Z";
@@ -12,7 +13,49 @@ const hostOf = (url) => {
   }
 };
 
+// On large screens the case studies stack like a deck (see .deck-card in
+// index.css). This sets --covered (0→1) on each card as the next one slides
+// over it, so covered cards shrink and dim a little.
+const useDeck = () => {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const mq = window.matchMedia(
+      "(min-width: 1024px) and (min-height: 820px) and (prefers-reduced-motion: no-preference)",
+    );
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const cards = [...el.querySelectorAll(".deck-card")];
+      cards.forEach((card, i) => {
+        const next = cards[i + 1];
+        let covered = 0;
+        if (mq.matches && next) {
+          const r = card.getBoundingClientRect();
+          const n = next.getBoundingClientRect();
+          covered = Math.min(Math.max(1 - (n.top - r.top) / r.height, 0), 1);
+        }
+        card.style.setProperty("--covered", covered.toFixed(3));
+      });
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+  return ref;
+};
+
 const Work = () => {
+  const deckRef = useDeck();
   return (
     <section id="work" className="section">
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14">
@@ -31,11 +74,12 @@ const Work = () => {
         </p>
       </div>
 
-      <div className="projects flex flex-col gap-24 md:gap-32">
+      <div ref={deckRef} className="projects flex flex-col gap-24 md:gap-32 deck">
         <ProjectCard />
       </div>
 
       {/* Shorter list for client work that doesn't need a full case study */}
+      {moreWork.length > 0 && (
       <div className="mt-28 md:mt-36">
         <p className="muted-text mb-4 fade-in">More client work</p>
         <ul className="border-t border-border">
@@ -86,6 +130,7 @@ const Work = () => {
           ))}
         </ul>
       </div>
+      )}
     </section>
   );
 };
