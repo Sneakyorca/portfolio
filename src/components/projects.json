@@ -15,6 +15,7 @@
     "year": "2026",
     "stack": [
       "Next.js",
+      "TypeScript",
       "Supabase",
       "Stripe",
       "Brevo"

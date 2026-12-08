@@ -5,6 +5,7 @@
     "link": "https://cleartill.cleartill.workers.dev/",
     "stack": [
       "Next.js",
+      "TypeScript",
       "Tailwind CSS",
       "Paystack",
       "Cloudflare Workers"
@@ -21,6 +22,7 @@
     "link": "https://oluso-cyan.vercel.app/",
     "stack": [
       "Next.js",
+      "TypeScript",
       "Vercel"
     ],
     "lighthouse": {

@@ -55,7 +55,7 @@ export const services = [
     title: "Web apps",
     for: "Founders with a product idea",
     summary:
-      "Sign-in, dashboards and AI features, built with Next.js and Supabase.",
+      "Sign-in, dashboards and AI features, built with Next.js, TypeScript and Supabase.",
     includes: [
       "User accounts",
       "Database and dashboards",
@@ -184,6 +184,6 @@ export const profile = {
     "Based in Lagos, Nigeria",
     "Works remotely, worldwide",
     "Fastest reply: WhatsApp",
-    "Builds with React, Next.js and Supabase",
+    "Builds with TypeScript, React, Next.js and Supabase",
   ],
 };
