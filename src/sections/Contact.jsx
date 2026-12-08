@@ -3,6 +3,9 @@ import EnquiryForm from "../components/enquiry-form";
 import WhatsAppIcon from "../components/whatsapp-icon";
 import { EMAIL, WHATSAPP_DISPLAY, WHATSAPP_URL } from "../data/content";
 
+const inlineLink =
+  "text-foreground underline decoration-primary/40 underline-offset-4 hover:decoration-primary";
+
 const socials = [
   {
     link: "https://github.com/Sneakyorca",
@@ -110,14 +113,25 @@ const Contact = () => {
               , working remotely with clients anywhere in the world.
             </p>
             <p className="t-small mt-2">
-              Also open to full-time frontend roles.{" "}
+              Also open to part-time or contract frontend roles.{" "}
+              <a href="/hire" className={inlineLink}>
+                Read my page for employers
+              </a>
+              ,{" "}
               <a
                 href="https://linkedin.com/in/abdulmaleek-odetunde-95b00a366"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-foreground underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
+                className={inlineLink}
               >
-                Find me on LinkedIn
+                find me on LinkedIn
+              </a>{" "}
+              or{" "}
+              <a
+                href={`mailto:${EMAIL}?subject=${encodeURIComponent("Frontend role")}`}
+                className={inlineLink}
+              >
+                email me
               </a>
               .
             </p>
