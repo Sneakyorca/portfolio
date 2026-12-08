@@ -73,6 +73,12 @@ const Footer = () => {
         <div className="mt-10 pt-6 border-t border-border flex flex-col md:flex-row justify-between items-start md:items-center gap-4 t-meta text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} Abdulmaleek Odetunde</p>
           <div className="flex items-center gap-6">
+            <a
+              href="/hire"
+              className="hover:text-foreground transition-colors"
+            >
+              For employers
+            </a>
             <p>Designed and built in Lagos</p>
             <a
               href="#hero"
