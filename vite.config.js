@@ -20,7 +20,7 @@ const introSlides = () => ({
     const slides = stack
       .map((p, i) => {
         const host = new URL(p.link).host;
-        const delay = i === 0 ? "" : ` style="animation-delay: ${(0.3 + (i - 1) * 0.25).toFixed(2)}s"`;
+        const delay = i === 0 ? "" : ` style="animation-delay: ${(0.1 + (i - 1) * 0.12).toFixed(2)}s"`;
         return `        <span class="intro-slide"${delay}><span class="intro-bar"><b></b><b></b><b></b><span>${host}</span></span><img src="/assets/${p.slug}.webp" alt="" width="1200" height="750" /></span>`;
       })
       .join("\n");

@@ -4,7 +4,8 @@ const ARROW =
   "M12 2.25a.75.75 0 0 1 .75.75v16.19l6.22-6.22a.75.75 0 1 1 1.06 1.06l-7.5 7.5a.75.75 0 0 1-1.06 0l-7.5-7.5a.75.75 0 1 1 1.06-1.06l6.22 6.22V3a.75.75 0 0 1 .75-.75Z";
 
 /**
- * Side projects built quickly with AI tools. Kept separate from client work
+ * Products built by AI agents that I direct, test and review. Kept separate
+ * from client work, and each card says so ("Agent-built · tested by me").
  * Renders nothing until projects.json has entries under "products".
  *
  * Entries come from the "products" list in src/data/projects.json.
@@ -25,8 +26,8 @@ const AiLab = () => {
           className="fade-in t-lead max-w-md lg:text-right"
           data-reveal-delay="0.12s"
         >
-          My own products, designed, built and shipped end to end, using AI
-          tools to move fast.
+          Experiments where I direct AI agents to build products, then test and
+          review the results.
         </p>
       </div>
 
@@ -81,6 +82,9 @@ const AiLab = () => {
                     <path fillRule="evenodd" d={ARROW} clipRule="evenodd" />
                   </svg>
                 </div>
+                <p className="t-meta text-muted-foreground self-start rounded-sm border px-2 py-1 mb-3">
+                  Agent-built · tested by me
+                </p>
                 <p className="t-small mb-5">{p.summary}</p>
                 <div className="mt-auto space-y-3">
                   {p.builtWith?.length > 0 && (
