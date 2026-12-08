@@ -72,13 +72,13 @@ const caseStudies = [
     linkText: "bimgoldsalon.co.uk",
     paragraphs: [
       "A hair and beauty salon in Huddersfield needed one platform for services, online booking, a product shop with a cart, and customer accounts, which the owner could run day to day.",
-      "I built it in Next.js on Supabase. Checkout sessions are created on the server, and an order is treated as paid only once Stripe's webhook has been verified, so nothing depends on what the browser reports. Brevo sends the booking and order emails. The owner updates hours, services, prices and promotions from a dashboard.",
+      "I built it in Next.js and TypeScript on Supabase. Checkout sessions are created on the server, and an order is treated as paid only once Stripe's webhook has been verified, so nothing depends on what the browser reports. Brevo sends the booking and order emails. The owner updates hours, services, prices and promotions from a dashboard.",
       "It has processed more than 35 bookings since launch, and scores 97 for performance on desktop with 100 for accessibility and best practices.",
     ],
     notes: [
       "35+ bookings since launch",
       "Lighthouse 97 performance (desktop), 100 accessibility, 100 best practices",
-      "Next.js, Supabase, Stripe, Brevo",
+      "Next.js, TypeScript, Supabase, Stripe, Brevo",
     ],
   },
   {
@@ -104,7 +104,7 @@ const experience = [
     role: "Freelance full-stack developer",
     org: "BIM-GOLD Hair & Beauty Salon, Huddersfield, UK (remote)",
     dates: "Aug – Nov 2026",
-    line: "Booking and e-commerce platform in Next.js, Supabase, Stripe and Brevo.",
+    line: "Booking and e-commerce platform in Next.js, TypeScript, Supabase, Stripe and Brevo.",
   },
   {
     role: "Freelance full-stack developer",
