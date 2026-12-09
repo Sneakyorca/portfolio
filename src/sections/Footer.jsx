@@ -142,7 +142,7 @@ const Footer = () => {
             <a
               href="#hero"
               aria-label="Back to top"
-              className="p-2.5 inline-flex rounded-sm bg-secondary text-foreground hover:bg-primary hover:text-white transition-colors duration-300"
+              className="p-2.5 inline-flex rounded-full bg-secondary text-foreground hover:bg-primary hover:text-white transition-colors duration-300"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
