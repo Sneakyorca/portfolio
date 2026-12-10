@@ -2,16 +2,18 @@ import { useLayoutEffect, useState } from "react";
 
 /**
  * Counts a stat like "100+" up from 0, once, while the intro curtain plays.
- * The page is pre-rendered, so the real number is in the HTML from the first
- * paint. It only rewinds to 0 and counts up while the intro overlay hides
- * the swap; otherwise it stays put. Ranges like "96–99" never animate, and
- * screen readers always get the final value.
+ * The real value is always the plain text (pre-rendered in the HTML, so
+ * crawlers, no-JS visitors, screen readers and copy/paste get it once).
+ * While the intro plays, that text is made transparent and a separate
+ * aria-hidden layer on top shows the count; the layer is removed when done.
+ * Ranges like "96–99" never animate.
  */
-const CountUp = ({ value, duration = 900, delay = 1350 }) => {
+const CountUp = ({ value, duration = 600, delay = 450 }) => {
   const match = String(value).match(/^(\d+)(\+?)$/);
   const target = match ? Number(match[1]) : null;
   const suffix = match ? match[2] : "";
-  const [n, setN] = useState(target);
+  // null = not animating: server and first client render match (plain value).
+  const [n, setN] = useState(null);
 
   // Layout effect: runs before the first client paint, so no flash of 0.
   useLayoutEffect(() => {
@@ -23,23 +25,27 @@ const CountUp = ({ value, duration = 900, delay = 1350 }) => {
     const tick = (t) => {
       const p = Math.min(Math.max((t - start) / duration, 0), 1);
       const eased = 1 - Math.pow(1 - p, 3);
-      setN(Math.round(eased * target));
-      if (p < 1) frame = requestAnimationFrame(tick);
+      if (p < 1) {
+        setN(Math.round(eased * target));
+        frame = requestAnimationFrame(tick);
+      } else {
+        setN(null);
+      }
     };
     setN(0); // eslint-disable-line react-hooks/set-state-in-effect
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
   }, [target, duration, delay]);
 
-  if (target === null) return value;
+  if (n === null) return value;
   return (
-    <>
-      <span aria-hidden="true">
+    <span className="relative inline-block">
+      <span className="text-transparent">{value}</span>
+      <span aria-hidden="true" className="absolute left-0 top-0">
         {n}
         {suffix}
       </span>
-      <span className="sr-only">{value}</span>
-    </>
+    </span>
   );
 };
 

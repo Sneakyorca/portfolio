@@ -85,8 +85,8 @@ export const process = [
   },
   {
     title: "Build",
-    note: "Unlimited revisions",
-    body: "I build the site and send you a live preview link. Ask for as many changes as you like before launch, within the scope we agreed.",
+    note: "Revisions within the agreed scope",
+    body: "I build the site and send you a live preview link. Ask for changes before launch, within the scope we agreed.",
   },
   {
     title: "Launch",

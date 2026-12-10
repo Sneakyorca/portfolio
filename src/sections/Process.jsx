@@ -18,7 +18,7 @@ const Process = () => {
           data-reveal-delay="0.12s"
         >
           From first message to launch in about 3 weeks, with a live preview and
-          unlimited revisions before you go live.
+          revisions within the agreed scope before you go live.
         </p>
       </div>
 
